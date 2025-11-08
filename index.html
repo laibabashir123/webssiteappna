@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageMaster Pro - Professional Image Tools</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        /* Header Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%232c3e50" width="1200" height="800"/><circle fill="%233498db" opacity="0.1" cx="200" cy="200" r="100"/><circle fill="%23e74c3c" opacity="0.1" cx="1000" cy="400" r="150"/><circle fill="%233498db" opacity="0.1" cx="800" cy="100" r="80"/></svg>');
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        /* Tools Section */
+        .tools-section {
+            background: white;
+            padding: 80px 0;
+        }
+        
+        .tool-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .tool-icon {
+            font-size: 3rem;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        /* Working Tool Section */
+        .working-tool {
+            background: var(--light);
+            padding: 80px 0;
+        }
+        
+        .upload-area {
+            border: 3px dashed #bdc3c7;
+            border-radius: 15px;
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--secondary);
+            background: #f8f9fa;
+        }
+        
+        .preview-img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .feature-badge {
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-camera-retro me-2"></i>ImageMaster Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tools">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resizer">Image Resizer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="display-3 fw-bold mb-4">Professional Image Editing Tools</h1>
+                    <p class="lead mb-4">Free online tools for all your image editing needs. Resize, compress, convert, and enhance your images with our easy-to-use tools.</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <span class="feature-badge"><i class="fas fa-bolt me-1"></i>Fast Processing</span>
+                        <span class="feature-badge"><i class="fas fa-shield-alt me-1"></i>100% Secure</span>
+                        <span class="feature-badge"><i class="fas fa-cloud me-1"></i>No Registration</span>
+                        <span class="feature-badge"><i class="fas fa-mobile-alt me-1"></i>Mobile Friendly</span>
+                    </div>
+                    <a href="#tools" class="btn btn-primary-custom btn-lg mt-4 text-white">
+                        <i class="fas fa-rocket me-2"></i>Explore Tools
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Information Section -->
+    <section id="tools" class="tools-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Our Professional Tools</h2>
+                <p class="lead text-muted">Complete suite of image editing tools for professionals and beginners</p>
+            </div>
+            
+            <div class="row">
+                <!-- Tool 1 -->
+                <div class="col-md-4">
+                    <div class="card tool-card">
+                        <div class="card-body text-center p-4">
+                            <div class="tool-icon">
+                                <i class="fas fa-expand-alt"></i>
+                            </div>
+                            <h4 class="card-title">Image Resizer</h4>
+                            <p class="card-text text-muted">
+                                Resize images to any dimension while maintaining quality. Perfect for social media, websites, and printing.
+                            </p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-1">JPG</span>
+                                <span class="badge bg-success me-1">PNG</span>
+                                <span class="badge bg-info me-1">WebP</span>
+                                <span class="badge bg-warning me-1">GIF</span>
+                            </div>
+                            <ul class="list-unstyled mt-3 text-start">
+                                <li><i class="fas fa-check text-success me-2"></i>Batch processing</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Quality control</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Aspect ratio lock</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tool 2 -->
+                <div class="col-md-4">
+                    <div class="card tool-card">
+                        <div class="card-body text-center p-4">
+                            <div class="tool-icon">
+                                <i class="fas fa-compress-alt"></i>
+                            </div>
+                            <h4 class="card-title">Image Compressor</h4>
+                            <p class="card-text text-muted">
+                                Reduce image file size without visible quality loss. Optimize images for web and mobile applications.
+                            </p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-1">Smart Compression</span>
+                                <span class="badge bg-success me-1">Lossless</span>
+                                <span class="badge bg-info me-1">Lossy</span>
+                            </div>
+                            <ul class="list-unstyled mt-3 text-start">
+                                <li><i class="fas fa-check text-success me-2"></i>Smart algorithms</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Quality preview</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Batch compression</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tool 3 -->
+                <div class="col-md-4">
+                    <div class="card tool-card">
+                        <div class="card-body text-center p-4">
+                            <div class="tool-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h4 class="card-title">Format Converter</h4>
+                            <p class="card-text text-muted">
+                                Convert images between different formats. Support for all major image formats with quality preservation.
+                            </p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-1">JPG to PNG</span>
+                                <span class="badge bg-success me-1">PNG to JPG</span>
+                                <span class="badge bg-info me-1">WebP Support</span>
+                            </div>
+                            <ul class="list-unstyled mt-3 text-start">
+                                <li><i class="fas fa-check text-success me-2"></i>Format to format</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Quality settings</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Bulk conversion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Second Row of Tools -->
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card tool-card">
+                        <div class="card-body text-center p-4">
+                            <div class="tool-icon">
+                                <i class="fas fa-crop-alt"></i>
+                            </div>
+                            <h4 class="card-title">Image Cropper</h4>
+                            <p class="card-text text-muted">
+                                Crop images to specific dimensions or aspect ratios. Perfect for profile pictures and thumbnails.
+                            </p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-1">Custom Crop</span>
+                                <span class="badge bg-success me-1">Aspect Ratios</span>
+                                <span class="badge bg-info me-1">Preset Sizes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card tool-card">
+                        <div class="card-body text-center p-4">
+                            <div class="tool-icon">
+                                <i class="fas fa-adjust"></i>
+                            </div>
+                            <h4 class="card-title">Image Enhancer</h4>
+                            <p class="card-text text-muted">
+                                Enhance image quality, adjust brightness, contrast, and apply filters to make your images pop.
+                            </p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-1">Brightness</span>
+                                <span class="badge bg-success me-1">Contrast</span>
+                                <span class="badge bg-info me-1">Filters</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card tool-card">
+                        <div class="card-body text-center p-4">
+                            <div class="tool-icon">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <h4 class="card-title">Watermark Tool</h4>
+                            <p class="card-text text-muted">
+                                Add text or image watermarks to protect your images. Customize position, opacity, and style.
+                            </p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-1">Text Watermark</span>
+                                <span class="badge bg-success me-1">Image Watermark</span>
+                                <span class="badge bg-info me-1">Customizable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Working Tool Section -->
+    <section id="resizer" class="working-tool">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Try Our Image Resizer</h2>
+                <p class="lead text-muted">Experience our professional image resizing tool - Free and easy to use</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-primary text-white py-3">
+                            <h4 class="mb-0"><i class="fas fa-expand-alt me-2"></i>Professional Image Resizer</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- Upload Section -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div id="uploadArea" class="upload-area">
+                                        <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-3"></i>
+                                        <h5>Image Upload Karein</h5>
+                                        <p class="text-muted">Yahan click karein ya image drop karein</p>
+                                        <small class="text-muted">Supported: JPG, PNG, WebP (Max 10MB)</small>
+                                        <input type="file" id="fileInput" accept="image/*" hidden>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div id="previewSection" style="display: none;">
+                                        <h5 class="mb-3">Image Preview</h5>
+                                        <img id="previewImage" class="preview-img mb-3 w-100">
+                                        <div class="info-card bg-light p-3 rounded">
+                                            <div id="imageInfo"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Controls -->
+                            <div id="controlsSection" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Width (Pixels)</label>
+                                            <input type="number" class="form-control" id="widthInput" min="1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Height (Pixels)</label>
+                                            <input type="number" class="form-control" id="heightInput" min="1">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check mb-3">
+                                            <input class="form-check-input" type="checkbox" id="maintainAspect" checked>
+                                            <label class="form-check-label">Aspect Ratio Maintain Karein</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Quality: <span id="qualityValue">80</span>%</label>
+                                            <input type="range" class="form-range" id="qualitySlider" min="1" max="100" value="80">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                                    <button class="btn btn-primary-custom text-white me-2" onclick="resizeImage()">
+                                        <i class="fas fa-resize me-1"></i>Resize Image
+                                    </button>
+                                    <button class="btn btn-success me-2" onclick="downloadImage()" id="downloadBtn" style="display: none;">
+                                        <i class="fas fa-download me-1"></i>Download
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="resetTool()">
+                                        <i class="fas fa-redo me-1"></i>Reset
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Result -->
+                            <div id="resultSection" style="display: none;" class="mt-4">
+                                <div class="card bg-success text-white">
+                                    <div class="card-body text-center">
+                                        <h5><i class="fas fa-check-circle me-2"></i>Image Successfully Resized!</h5>
+                                        <div id="resultInfo" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="tools-section bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">About ImageMaster Pro</h2>
+                    <p class="lead mb-4">
+                        ImageMaster Pro is a comprehensive suite of professional image editing tools designed for everyone - from beginners to professionals.
+                    </p>
+                    <p class="mb-4">
+                        Our mission is to provide free, easy-to-use, and powerful image editing tools that work directly in your browser. No downloads, no registration, just pure functionality.
+                    </p>
+                    <div class="row">
+                        <div class="col-6">
+                            <h4 class="fw-bold text-primary">50,000+</h4>
+                            <p class="text-muted">Happy Users</p>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="fw-bold text-success">1M+</h4>
+                            <p class="text-muted">Images Processed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card tool-card">
+                        <div class="card-body text-center p-5">
+                            <i class="fas fa-rocket feature-icon" style="font-size: 4rem;"></i>
+                            <h3 class="mt-3">Why Choose Us?</h3>
+                            <ul class="list-unstyled mt-4 text-start">
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>100% Free - No hidden costs</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Secure - Your images never leave your computer</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Fast - Process images in seconds</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>No Registration - Start using immediately</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Mobile Friendly - Works on all devices</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">ImageMaster Pro</h4>
+                    <p>Professional image editing tools for everyone. Free, fast, and secure.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h5 class="mb-3">Tools</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Image Resizer</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Compressor</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Converter</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Cropper</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h5 class="mb-3">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Help Center</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Contact Us</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">FAQ</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Tutorials</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Newsletter</h5>
+                    <p>Subscribe to get updates on new tools and features.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary-custom text-white">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 ImageMaster Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Image Resizer Tool JavaScript
+        let originalImage = null;
+        let resizedImageBlob = null;
+        let originalWidth = 0;
+        let originalHeight = 0;
+        let aspectRatio = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTool();
+        });
+
+        function initializeTool() {
+            // File input handler
+            document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+            document.getElementById('uploadArea').addEventListener('click', () => document.getElementById('fileInput').click());
+
+            // Drag and drop
+            setupDragAndDrop();
+            
+            // Input events
+            document.getElementById('widthInput').addEventListener('input', updateHeightFromWidth);
+            document.getElementById('heightInput').addEventListener('input', updateWidthFromHeight);
+            document.getElementById('qualitySlider').addEventListener('input', updateQualityValue);
+        }
+
+        function setupDragAndDrop() {
+            const uploadArea = document.getElementById('uploadArea');
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, () => uploadArea.style.borderColor = '#3498db', false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, () => uploadArea.style.borderColor = '#bdc3c7', false);
+            });
+
+            uploadArea.addEventListener('drop', handleDrop, false);
+        }
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                const file = files[0];
+                
+                if (!file.type.startsWith('image/')) {
+                    alert('Kripya sirf image files upload karein!');
+                    return;
+                }
+                
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('Image size 10MB se kam honi chahiye!');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    originalImage = new Image();
+                    originalImage.onload = function() {
+                        originalWidth = this.width;
+                        originalHeight = this.height;
+                        aspectRatio = originalHeight / originalWidth;
+                        
+                        document.getElementById('previewImage').src = e.target.result;
+                        document.getElementById('previewSection').style.display = 'block';
+                        
+                        document.getElementById('widthInput').value = originalWidth;
+                        document.getElementById('heightInput').value = originalHeight;
+                        
+                        document.getElementById('controlsSection').style.display = 'block';
+                        
+                        updateImageInfo(file.size, originalWidth, originalHeight);
+                    };
+                    originalImage.src = e.target.result;
+                    originalImage.file = file;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateImageInfo(size, width, height) {
+            const sizeInKB = (size / 1024).toFixed(2);
+            document.getElementById('imageInfo').innerHTML = `
+                <p><strong>Size:</strong> ${sizeInKB} KB</p>
+                <p><strong>Dimensions:</strong> ${width} × ${height} px</p>
+            `;
+        }
+
+        function updateHeightFromWidth() {
+            if (document.getElementById('maintainAspect').checked && aspectRatio > 0) {
+                const newWidth = parseInt(document.getElementById('widthInput').value);
+                if (newWidth > 0) {
+                    const newHeight = Math.round(newWidth * aspectRatio);
+                    document.getElementById('heightInput').value = newHeight;
+                }
+            }
+        }
+
+        function updateWidthFromHeight() {
+            if (document.getElementById('maintainAspect').checked && aspectRatio > 0) {
+                const newHeight = parseInt(document.getElementById('heightInput').value);
+                if (newHeight > 0) {
+                    const newWidth = Math.round(newHeight / aspectRatio);
+                    document.getElementById('widthInput').value = newWidth;
+                }
+            }
+        }
+
+        function updateQualityValue() {
+            document.getElementById('qualityValue').textContent = document.getElementById('qualitySlider').value;
+        }
+
+        function resizeImage() {
+            if (!originalImage) {
+                alert('Pehle image upload karein!');
+                return;
+            }
+            
+            const width = parseInt(document.getElementById('widthInput').value);
+            const height = parseInt(document.getElementById('heightInput').value);
+            const quality = parseInt(document.getElementById('qualitySlider').value) / 100;
+
+            if (width <= 0 || height <= 0) {
+                alert('Kripya valid dimensions enter karein!');
+                return;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(originalImage, 0, 0, width, height);
+            
+            canvas.toBlob(function(blob) {
+                resizedImageBlob = blob;
+                
+                document.getElementById('resultSection').style.display = 'block';
+                document.getElementById('downloadBtn').style.display = 'inline-block';
+                
+                const originalSize = originalImage.file.size;
+                const newSize = blob.size;
+                const sizeInKB = (newSize / 1024).toFixed(2);
+                const reduction = ((1 - (newSize / originalSize)) * 100).toFixed(1);
+                
+                document.getElementById('resultInfo').innerHTML = `
+                    <p>New Size: ${sizeInKB} KB | New Dimensions: ${width} × ${height} px</p>
+                    <p>Size Reduction: ${reduction}%</p>
+                `;
+                
+            }, 'image/jpeg', quality);
+        }
+
+        function downloadImage() {
+            if (!resizedImageBlob) return;
+            
+            const url = URL.createObjectURL(resizedImageBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `resized-image-${Date.now()}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function resetTool() {
+            originalImage = null;
+            resizedImageBlob = null;
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('controlsSection').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('downloadBtn').style.display = 'none';
+            document.getElementById('fileInput').value = '';
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
